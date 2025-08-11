@@ -67,7 +67,7 @@ const TodoList = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+      <div className=" w-[900px] mx-auto bg-white p-6 rounded-xl shadow-lg">
         <h1 className="text-2xl font-bold text-center mb-6"> My To-Do List</h1>
 
         <div className="flex gap-3 mb-6">
@@ -88,12 +88,14 @@ const TodoList = () => {
           ) : (
             <button
               onClick={handleAdd}
-              className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
+              className="px-4 py-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-lg transition"
             >
               Add
             </button>
           )}
         </div>
+
+          
 
         <div className="flex justify-center gap-4 mb-6">
           <button
@@ -138,22 +140,22 @@ const TodoList = () => {
                 >
                   {item.title}
                 </span>
-                <div className="flex gap-2">
+                <div className="flex gap-2 relative  w-[250px] h-[40px]  items-center">
                   <button
                     onClick={() => handleDelete(item.id)}
-                    className="px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm"
+                    className="px-3 py-1 bg-red-500 absolute right-[200px] w-[90px] h-[40px] hover:bg-red-600 text-white rounded-lg text-sm"
                   >
                     Delete
                   </button>
                   <button
                     onClick={() => handleEdit(item)}
-                    className="px-3 py-1 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg text-sm"
+                    className="px-3 py-1 bg-yellow-500 absolute right-[100px] w-[90px] h-[40px] hover:bg-yellow-600 text-white rounded-lg text-sm"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => handleComplete(item)}
-                    className={`px-3 py-1 rounded-lg text-sm ${
+                    className={`px-3 py-1 rounded-lg text-sm absolute right-[0px] w-[90px] h-[40px] ${
                       item.completed
                         ? "bg-gray-400 hover:bg-gray-500 text-white"
                         : "bg-green-500 hover:bg-green-600 text-white"
